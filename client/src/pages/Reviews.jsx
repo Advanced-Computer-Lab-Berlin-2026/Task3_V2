@@ -29,6 +29,7 @@ export default function Reviews() {
   }
 
   async function onDelete(id) {
+    if (!window.confirm('Delete this review?')) return
     setError('')
     try {
       await api.delete('/reviews/' + id)
